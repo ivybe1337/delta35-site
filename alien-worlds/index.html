@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Alien Worlds is an interactive AI benchmark for learning unknown laws through experiments, transferring them to new tasks, and adapting when the world changes.">
+<meta property="og:title" content="Alien Worlds — Learn the laws. Then prove it.">
+<meta property="og:description" content="An interactive benchmark for scientific reasoning in unfamiliar worlds.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/lab.js" defer></script>
+<title>Alien Worlds — Learn the laws. Then prove it.</title>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="nav wrap"><a class="wordmark" href="./" aria-label="Alien Worlds home"><img src="assets/mark.svg" alt="" width="30" height="30"> ALIEN<span>WORLDS</span></a><nav aria-label="Main navigation"><a href="#benchmark">Benchmark</a><a href="protocol.html">Protocol</a><a class="navcta" href="#lab">Enter lab <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main">
+<section class="hero wrap">
+<div class="hero-text"><p class="eyebrow"><i></i> A BENCHMARK FOR DISCOVERY</p><h1>Learn the laws.<br><em>Then prove it.</em></h1>
+<p class="lede">Drop a model into a world it has never seen. Give it observations and actions, not the rulebook. See what it can figure out, what it can do with that knowledge, and what happens when the rules change.</p>
+<div class="actions"><a class="button primary" href="#lab">Try the sandbox <span aria-hidden="true">↗</span></a><a class="button secondary" href="protocol.html">Read the protocol <span aria-hidden="true">→</span></a></div>
+<p class="hero-note">RESEARCH BY JOSHUA M. CARTER <span></span> CINTRR</p></div>
+<div class="hero-art"><img src="assets/world.svg" alt="" width="740" height="680" fetchpriority="high"><div class="art-top"><span>FIG. 01</span><span>WORLD STUDY / 7C91</span></div><div class="art-bottom"><b></b> UNKNOWN TRANSITION FIELD <span>ILLUSTRATION</span></div></div>
+</section>
+<div class="strip"><div class="wrap strip-inner"><div><small>01 / DISCOVER</small><strong>Infer hidden rules</strong></div><div><small>02 / TRANSFER</small><strong>Use them on new goals</strong></div><div><small>03 / ADAPT</small><strong>Recover when laws change</strong></div></div></div>
+<section id="benchmark" class="section wrap">
+<div class="section-head"><p class="eyebrow"><i></i> 01 / THE BENCHMARK</p><h2>A world, not a quiz.</h2><p>A convincing explanation means little if the next action fails. Alien Worlds separates predicting what happens, reaching a goal, and adapting when a previously reliable rule stops working.</p></div>
+<div class="cards"><article><span class="sigil">⌖</span><small>01 / PROBE</small><h3>Experiment first.</h3><p>Choose actions, compare outcomes and use the differences to infer the world’s hidden structure. Unfamiliar symbols alone aren’t the test.</p></article><article><span class="sigil">⤨</span><small>02 / COMPOSE</small><h3>Make it transfer.</h3><p>Apply what you learned to new action sequences and goals. If A then B is not B then A, memorizing the moves without tracking their order won’t work.</p></article><article><span class="sigil">≋</span><small>03 / REVISE</small><h3>Notice the break.</h3><p>When a rule changes, track what no longer predicts the world and how much evidence the model needs before it recovers.</p></article></div>
+</section>
+<section id="lab" class="lab-section"><div class="wrap section">
+<div class="section-head"><p class="eyebrow"><i></i> 02 / PUBLIC TEACHING SANDBOX</p><h2>Touch the unknown.</h2><p>Try a small, original world built for this site. The controls have effects, but their labels won’t help you. Learn by trying them, then match the target.</p></div>
+<div class="lab" data-lab>
+<div class="labbar"><strong><i></i> OBSERVATION TERMINAL</strong><span id="phase">FIELD 01 / BASELINE</span><button id="reset" type="button">Reset ↺</button></div>
+<div class="labbody">
+<div class="state-area"><div class="board-label"><span>OBSERVED STATE</span><b id="budget">00 / 18 ACTIONS</b></div><ol id="board" class="board" aria-label="Observed state"></ol><div class="board-label target-label"><span>TARGET STATE</span><span id="score">0 / 2 GOALS</span></div><ol id="target" class="board target" aria-label="Target state"></ol><div class="controls" aria-label="World actions"><button type="button" data-action="0">ϟ <small>ACT 01</small></button><button type="button" data-action="1">⌁ <small>ACT 02</small></button><button type="button" data-action="2">⟐ <small>ACT 03</small></button></div><button type="button" class="button primary next" id="next" hidden>Enter next field →</button><p id="status" role="status">Reach the target in as few actions as you can.</p></div>
+<div class="lablog"><h3>FIELD LOG</h3><ol id="log" aria-label="Action history"></ol><p class="caution">This sandbox is not a scored benchmark run. It uses no sealed worlds, seeds or answer keys.</p></div>
+</div></div><noscript><p>Enable JavaScript to use the sandbox. The benchmark documentation remains available without it.</p></noscript>
+</div></section>
+<section class="section wrap evidence" id="evidence"><div class="section-head"><p class="eyebrow"><i></i> 03 / RESEARCH STATUS</p><h2>What’s working.<br>What isn’t proven.</h2><p>The point is to measure where strong systems break, not to build worlds they can’t possibly solve.</p><a class="inline" href="protocol.html">Read the full research protocol →</a></div>
+<div class="statuslist"><article><span class="pill">IMPLEMENTED</span><h3>Interactive referee</h3><p>The prototype supports action-by-action exploration, goals, interacting mechanics, rule changes and resumable runs.</p></article><article><span class="pill">CONTROL TEST</span><h3>Solvability checks</h3><p>The prototype’s build record reports seven test groups passed, including privileged control runs across 40 generated worlds. This is not a model score.</p></article><article><span class="pill open">OPEN WORK</span><h3>Frontier-model evaluation</h3><p>Difficulty across world families, comparative model performance and benchmark-wide calibration still need evidence. No leaderboard is claimed.</p></article></div></section>
+<section class="launch wrap"><div class="launchbox"><p class="eyebrow"><i></i> OPEN RESEARCH</p><h2>Don’t give it the rules.<br>Give it a world.</h2><div class="actions"><a class="button primary" href="brief.html">Read the research brief <span aria-hidden="true">↗</span></a><a class="button secondary" href="protocol.html#cite">Cite this project <span aria-hidden="true">→</span></a></div></div></section>
+</main>
+<footer class="footer wrap"><a class="wordmark" href="./"><img src="assets/mark.svg" alt="" width="25" height="25"> ALIEN<span>WORLDS</span></a><span>Joshua M. Carter / CINTRR</span><nav aria-label="Footer"><a href="protocol.html">Protocol</a><a href="brief.html">Research brief</a></nav></footer>
+</body></html>
