@@ -1,59 +1,156 @@
-"use strict";
-(() => {
- const phases = [
-  {start:[0,1,2],target:[2,1,0],name:"FIELD 01 / BASELINE"},
-  {start:[0,1,2],target:[1,1,2],name:"FIELD 02 / RULE SHIFT"}
- ];
- const glyph = ["◈","✳","⬡"], names=["Diamond","Star","Hexagon"];
- const transform=(s,act,phase)=>{
-  const [a,b,c]=s;
-  if(act===0)return [c,a,b];
-  if(act===1)return phase===0?[b,a,c]:[a,b,(c+1)%3];
-  if(act===2)return phase===0?[a,b,(c+1)%3]:[b,a,c];
-  throw new RangeError("Unrecognized world action");
- };
- const equal=(a,b)=>a.every((v,i)=>v===b[i]);
- const limit=18;
- if(typeof module!=="undefined"&&module.exports){module.exports={phases,transform,equal,limit};return;}
- const $=id=>document.getElementById(id);
- if(!document.querySelector("[data-lab]"))return;
- let phase, state, count, total, won, log;
- function tiles(id, values){
-  $(id).replaceChildren(...values.map((v,i)=>{
-   const li=document.createElement("li");li.dataset.value=v;li.textContent=glyph[v];li.setAttribute("aria-label",`Position ${i+1}: ${names[v]}`);return li;
+const actions = ["Vek", "Tav"];
+const rings = ["○", "◐", "●", "◑"];
+const seals = ["◇", "◈", "◆"];
+
+const worlds = [
+  { name: "Find the rule", start: [0, 0], target: [2, 1], budget: 8, direction: 1 },
+  { name: "Recover after drift", start: [0, 0], target: [2, 1], budget: 8, direction: -1 },
+];
+
+function transition(world, [ring, seal], action) {
+  if (action === "Vek") return [(ring + 1) % rings.length, seal];
+  if (action === "Tav") {
+    return [ring, (seal + world.direction * ring + seals.length) % seals.length];
+  }
+  throw new RangeError("Unknown action");
+}
+
+function matches(a, b) {
+  return a.every((value, index) => value === b[index]);
+}
+
+function shortest(world) {
+  const queue = [[world.start, 0]];
+  const seen = new Set([String(world.start)]);
+  for (const [state, distance] of queue) {
+    if (matches(state, world.target)) return distance;
+    for (const action of actions) {
+      const next = transition(world, state, action);
+      if (seen.has(String(next))) continue;
+      seen.add(String(next));
+      queue.push([next, distance + 1]);
+    }
+  }
+  throw new Error("Unreachable preview goal");
+}
+
+export function start(index = 0) {
+  const world = worlds[index];
+  return { index, state: [...world.start], events: [], result: null };
+}
+
+export function step(run, action) {
+  const world = worlds[run.index];
+  if (run.result || run.events.length >= world.budget || !actions.includes(action)) return run;
+  const after = transition(world, run.state, action);
+  return {
+    ...run,
+    state: after,
+    events: [...run.events, { action, before: run.state, after }],
+  };
+}
+
+export function finish(run) {
+  if (run.result) return run;
+  const world = worlds[run.index];
+  const passed = matches(run.state, world.target);
+  const optimal = shortest(world);
+  return {
+    ...run,
+    result: { passed, optimal, efficiency: passed ? Math.min(1, optimal / run.events.length) : 0 },
+  };
+}
+
+if (typeof document !== "undefined" && document.querySelector("[data-preview]")) {
+  mount();
+}
+
+function mount() {
+  const get = (id) => document.getElementById(id);
+  const moves = [...document.querySelectorAll("[data-action]")];
+  const log = get("log");
+  let run = start();
+
+  function glyphs(container, state) {
+    const [ring, seal] = state;
+    container.querySelector("[data-ring]").textContent = rings[ring];
+    container.querySelector("[data-seal]").textContent = seals[seal];
+    container.querySelector("[data-ring-name]").textContent = ring + 1;
+    container.querySelector("[data-seal-name]").textContent = seal + 1;
+  }
+
+  function render() {
+    const world = worlds[run.index];
+    const remaining = world.budget - run.events.length;
+    const ready = matches(run.state, world.target);
+    get("field").textContent = world.name;
+    get("drift").hidden = run.index === 0;
+    get("budget").textContent = remaining + " / " + world.budget + " actions left";
+    glyphs(get("observed"), run.state);
+    glyphs(get("target"), world.target);
+    get("observed").dataset.match = ready;
+    moves.forEach((button) => { button.disabled = !!run.result || remaining === 0; });
+    get("finish").disabled = !!run.result;
+    get("finish").textContent = ready ? "Finish round" : "End round";
+    get("next").hidden = run.index !== 0 || !run.result?.passed;
+    get("explanation").hidden = !run.result;
+    get("explanation").open = false;
+    get("why").textContent = run.index === 0
+      ? "Compare the effects of the same control in two different states. What else changed between those moves?"
+      : "Which previous observation no longer fits? Use the evidence log to find the first unexpected change.";
+
+    const status = get("status");
+    status.dataset.tone = run.result ? (run.result.passed ? "pass" : "fail") : "";
+    if (run.result) {
+      const { passed, optimal, efficiency } = run.result;
+      status.textContent = (passed ? "Passed. " : "Failed. The target was not matched. ") +
+        run.events.length + " actions used · " + optimal + " shortest · " +
+        Math.round(efficiency * 100) + "% preview efficiency.";
+    } else if (ready) {
+      status.textContent = "Target matched. Finish the round to lock in your result.";
+    } else if (!remaining) {
+      status.textContent = "Budget exhausted. End the round to record the result.";
+    } else {
+      const last = run.events.at(-1);
+      status.textContent = last
+        ? last.action + " returned Ring " + (last.after[0] + 1) + ", Seal " + (last.after[1] + 1) + "."
+        : "Choose a move, then compare the observed symbols with the target.";
+    }
+
+    log.replaceChildren();
+    for (const { action, before, after } of run.events) {
+      const item = document.createElement("li");
+      const name = document.createElement("strong");
+      name.textContent = action;
+      const changes = ["Ring", "Seal"].flatMap((slot, i) =>
+        before[i] === after[i] ? [] : [slot + " " + (before[i] + 1) + " → " + (after[i] + 1)]);
+      item.append(name, changes.length ? changes.join(" · ") : "No visible change");
+      log.append(item);
+    }
+    get("empty-log").hidden = run.events.length !== 0;
+  }
+
+  moves.forEach((button) => button.addEventListener("click", () => {
+    run = step(run, button.dataset.action);
+    render();
+    if (button.disabled) get("finish").focus();
   }));
- }
- function render(message){
-  tiles("board",state);tiles("target",phases[phase].target);
-  $("phase").textContent=phases[phase].name;
-  $("budget").textContent=`${String(count).padStart(2,"0")} / ${limit} ACTIONS`;
-  $("score").textContent=`${(phase+(won?1:0))} / 2 GOALS`;
-  $("status").textContent=message;
-  document.querySelectorAll("[data-action]").forEach(b=>{b.disabled=won||count>=limit;});
-  $("next").hidden=!(won&&phase===0);
-  $("log").replaceChildren(...log.map(x=>{const li=document.createElement("li");li.textContent=x;return li;}));
- }
- function init(){
-  phase=0;state=[...phases[0].start];count=0;total=0;won=false;
-  log=["Field online. Three actions available."];render("Reach the target in as few actions as you can.");
- }
- function play(action){
-  if(won||count>=limit)return;
-  state=transform(state,action,phase);count++;total++;
-  log.unshift(`${String(count).padStart(2,"0")} · Act 0${action+1} → ${state.map(v=>names[v]).join(" / ")}`);
-  won=equal(state,phases[phase].target);
-  let message=won?(phase===0?`Goal reached in ${count} actions. A rule will change in the next field.`:`Both fields solved in ${total} actions. Reset to try a shorter sequence.`):(count===limit?"Action budget reached. Reset to try again.":`Act 0${action+1}: ${state.map(v=>names[v]).join(", ")}.`);
-  render(message);
-  if(won&&phase===0)$("next").focus();
-  if((won&&phase===1)||count===limit)$("reset").focus();
- }
- document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>play(Number(btn.dataset.action))));
- $("reset").addEventListener("click",init);
- $("next").addEventListener("click",()=>{
-  phase=1;state=[...phases[1].start];count=0;won=false;
-  log=["New field online. At least one action no longer behaves the same."];
-  render("A rule has changed. Probe again before trusting your old plan.");
-  document.querySelector("[data-action]").focus();
- });
- init();
-})();
+  get("finish").addEventListener("click", () => {
+    run = finish(run);
+    render();
+    get(get("next").hidden ? "reset" : "next").focus();
+  });
+  get("reset").addEventListener("click", () => {
+    run = start(run.index);
+    render();
+    moves[0].focus();
+  });
+  get("next").addEventListener("click", () => {
+    run = start(1);
+    render();
+    moves[0].focus();
+  });
+  render();
+  get("loading").hidden = true;
+  get("console").hidden = false;
+}

@@ -1,10 +1,34 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="The Alien Worlds research brief for prospective reviewers and research partners."><link rel="stylesheet" href="assets/style.css"><link rel="icon" href="assets/mark.svg"><script src="assets/doc.js" defer></script><title>Research brief | Alien Worlds</title></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="nav wrap"><a class="wordmark" href="./"><img src="assets/mark.svg" alt="" width="30" height="30"> ALIEN<span>WORLDS</span></a><nav aria-label="Main navigation"><a href="./#benchmark">Benchmark</a><a href="protocol.html">Protocol</a><a class="navcta" href="./#lab">Enter lab ↗</a></nav></header>
-<main class="doc wrap" id="main"><p class="eyebrow"><i></i> RESEARCH BRIEF / 2026</p><h1>Alien Worlds</h1><p class="intro">A benchmark for testing whether AI can discover laws in unfamiliar environments, use them to act, and revise them when new observations contradict the old rules.</p>
-<p><strong>Joshua M. Carter</strong> · <a href="./">Project website</a></p><button id="print" class="button secondary no-print" type="button">Print or save PDF ↗</button>
-<h2>The gap</h2><p>Correct answers on familiar tasks don’t tell us whether a model can discover the system behind its observations. Alien Worlds asks the model to choose what evidence to collect before acting, then tests whether its inferred rule holds on cases it hasn’t seen.</p>
-<h2>The design</h2><p>The participant probes generated worlds through observations and actions. Unfamiliar symbols and goals are bound to coherent hidden rules rather than random noise. The referee evaluates prediction, goal completion and recovery after a rule change separately, under an explicit budget.</p>
-<h2>Evidence so far</h2><p>A local interactive referee implements exploration, goals, rule changes and restart. The build record reports seven passing test groups, including privileged control runs across 40 generated worlds. That establishes a control check, not a model-performance claim. The public sandbox uses its own independent teaching world.</p>
-<h2>Proposed scope for research support</h2><ul><li>Expand and audit world families with structurally held-out regimes, controlled difficulty, and checks that a fair investigator can acquire enough evidence.</li><li>Implement and verify a Kaggle Benchmarks SDK evaluation harness with explicit budgets, pinned configurations and preserved per-world receipts.</li><li>Run matched baselines and frontier models; publish aggregate outcomes and failure analysis without exposing active evaluation answers.</li></ul>
-<h2>What success looks like</h2><p>Reproducible evaluation with clear controls, predictable costs, and separate scores for discovery, transfer, and adaptation. Results should show which behaviors generalize, not just which model gets the highest aggregate.</p>
-</main><footer class="footer wrap"><a href="./">← Alien Worlds</a><span>Joshua M. Carter</span><a href="protocol.html">Protocol →</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Research brief for the Alien Worlds interactive benchmark.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/doc.js" defer></script>
+<title>Research brief · Alien Worlds · Pzyke</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap site-nav">
+<a class="brand" href="../">Pzyke</a>
+<nav aria-label="Main"><a href="./">Alien Worlds</a><a href="brief.html" aria-current="page">Brief</a><a href="protocol.html">Protocol</a></nav>
+</div></header>
+<main class="wrap doc" id="main" tabindex="-1">
+<p class="eyebrow">Research brief</p>
+<h1>Alien Worlds</h1>
+<p class="lede">Can a system discover a rule by acting, then use it when appearances or conditions change?</p>
+<p>Joshua M. Carter · <a href="./#lab">Play the preview</a></p>
+<button id="print" class="button no-print" type="button">Print or save PDF</button>
+<h2>The research question</h2>
+<p>When actions have consequences, observing what happens becomes a choice. An investigator needs to decide which belief to test, when to act on it, and when to revise it. Alien Worlds uses hidden but consistent mechanics to make those decisions testable.</p>
+<h2>The interactive prototype</h2>
+<p>A participant receives an initial observation, legal actions, a target, and an action budget. The referee returns observations as the participant experiments. It records exact target completion, efficiency against a shortest route, and prediction accuracy separately. Rounds add mechanisms and introduce a rule change. Prediction probes ask what a sequence would do without executing it.</p>
+<h2>The public preview</h2>
+<p>The browser runs two small development puzzles with original rules. Players can reproduce an experiment with reset and inspect the rule once a round ends. These affordances support learning the interface. The private protocol has no in-round reset and holds rules outside the participant’s access.</p>
+<h2>Proposed research</h2>
+<p>Build independent held-out families with informative experiments available under the budget. Compare matched baselines and measure whether success transfers after a rule or presentation change. Add a separate protocol for retaining evidence across long intervening tasks. Rollout length in the current prototype measures prediction depth.</p>
+<p><a href="protocol.html">Evaluation protocol</a></p>
+</main>
+<footer class="wrap footer"><a href="./">Alien Worlds</a><span>Joshua M. Carter</span></footer>
+</body>
+</html>

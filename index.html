@@ -1,15 +1,255 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Pzyke research, benchmarks, and experiments."><title>Pzyke | Research</title>
-<style>:root{color-scheme:dark;font:18px/1.6 system-ui,sans-serif;background:#080c12;color:#e5f1ef}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#153c3b,transparent 55%)}main{width:min(100% - 3rem,58rem);margin:auto;padding:clamp(3rem,12vw,9rem) 0}h1{font-size:clamp(3.6rem,13vw,8rem);line-height:.95;letter-spacing:-.075em;margin:.35em 0 .22em}h1 span{color:#73e8ca}.label{font:700 .7rem/1.5 ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:#9dd8cd}p{max-width:43ch;color:#b5c7cd}a{display:inline-block;border:1px solid #72d9c0;border-radius:.45rem;padding:.6em 1em;color:#b7ffed;font-weight:700;text-decoration:none}a:hover,a:focus-visible{background:#173d37;outline:2px solid #94ebdc;outline-offset:4px}section{border-top:1px solid #294343;margin-top:3rem;padding-top:1rem}h2{margin:.2rem 0}h3{font-size:1.05rem;margin:0 0 .15rem}.work{list-style:none;padding:0;margin:1.2rem 0 0}.work li{display:grid;gap:.15rem 1.5rem;padding:.9rem 0;border-bottom:1px solid #1c2e2f}@media(min-width:44rem){.work li{grid-template-columns:11rem 1fr auto;align-items:baseline}}.work p{margin:0;max-width:none;font-size:.94rem}.tag{font:700 .64rem/1.5 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#9dd8cd;white-space:nowrap}a.text{display:inline;border:0;padding:0;border-radius:0;font-weight:600;text-decoration:underline;text-decoration-color:#3f7f73;text-underline-offset:3px}a.text:hover,a.text:focus-visible{background:none;text-decoration-color:#b7ffed}footer{margin-top:4rem;font:600 .7rem/1.6 ui-monospace,monospace;letter-spacing:.08em;color:#6c8786}.stack{display:grid;gap:.8rem;max-width:65ch;padding-left:1.4rem}.stack li{padding-left:.35rem}.support{font-size:.9rem}nav{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.55rem}a:focus-visible{outline:2px solid #73e8ca;outline-offset:4px}</style>
-<main><header><div class="label">Research / Benchmarks</div><nav aria-label="Site"><a href="#stack">The stack</a> · <a href="./alien-worlds/">Alien Worlds</a> · <a href="#work">Evidence</a></nav><h1><span>P</span>zyke</h1><p>Experiments in how intelligent systems learn rules, act on evidence, and adapt when the rules change.</p></header><section aria-labelledby="feature"><div class="label">Featured benchmark</div><h2 id="feature">Alien Worlds</h2><p>An interactive benchmark for discovering hidden rules by taking actions and observing what happens.</p><a href="./alien-worlds/">Explore Alien Worlds →</a></section>
-<section aria-labelledby="stack"><div class="label">One research program</div><h2 id="stack">One goal, built in parallel</h2><p>What would it take for an intelligence to enter a world it has never seen, figure out what is possible, and change its behavior when the evidence changes?</p><p>Pzyke develops the theory, learning data, models, runtime, memory, and evaluations in parallel. They are different pieces of one architecture, not independent demos or a model with tools bolted on afterward.</p><ol class="stack"><li><strong>Rules of reasoning · RAD and Survival Mechanics.</strong> Study change and persistence, and keep what seems likely distinct from what the evidence actually permits. <a href="#work">Read the public work</a>.</li><li><strong>Learning from evidence · Mind’s Eye, Forager and Modes.</strong> Develop training examples around observing, testing, failing, and revising rather than memorizing an answer. These are research programs, not a claim of proven transfer.</li><li><strong>Learning systems · Janus and geometric state models.</strong> Test how systems carry state, compose updates, and adapt to new rules. Tracking a known rule is not the same as discovering a new one.</li><li><strong>Execution and memory · Pzy, Pzyke and QZ-RAD.</strong> Build the environment the model is meant to live in, with reconstructive memory and a path from a decision to permitted computation. The fully integrated learning loop is a research goal, not a released capability.</li><li><strong>Evaluation · Alien Worlds.</strong> Put an agent in an unfamiliar environment, let it probe, and judge whether it reaches the goal. Multiple valid paths should count. <a href="./alien-worlds/">Explore the public preview</a>.</li></ol><p class="support">ExoSuit and zSpace are separate systems projects. They support continuity and local workflows; they aren’t claims about the benchmark or components of the learner.</p></section>
-<section aria-labelledby="research"><div class="label">Research</div><h2 id="research">Likely and allowed</h2><p>What a model finds likely and what a task allows are different states. My research makes that distinction exact and builds systems that keep the two apart: a learned score may order candidates, and only a declared rule may rule one out.</p></section>
-<section aria-labelledby="work"><div class="label">Public work</div><h2 id="work">Papers, code, and results</h2><ul class="work">
-<li><h3>Likely and Allowed</h3><p>The Survival Mechanics paper: the joint state of prediction and admissibility. The core theorems are machine-checked in Lean 4 (159 theorems, standard axioms only), and every finite claim is reproduced in exact arithmetic. <a class="text" href="https://github.com/ivybe1337/Survival-Mechanics">Paper and proofs</a></p><span class="tag">Paper</span></li>
-<li><h3>ARC Prize 2026</h3><p>Entries in the ARC-AGI-2 and ARC-AGI-3 code tracks. The report gives every score and the files behind each number. <a class="text" href="https://github.com/ivybe1337/Survival-Mechanics/blob/main/reports/ARC_PRIZE_2026_REPORT.md">Full report</a></p><span class="tag">Report</span></li>
-<li><h3>FATE</h3><p>A pre-registered admissibility selection layer over the open NVARC pipeline for ARC-AGI-2. <a class="text" href="https://github.com/ivybe1337/FATE-ARC-AGI-2">Source</a></p><span class="tag">Open source</span></li>
-<li><h3>DCIE</h3><p>An ARC-AGI-3 agent with two online minds, one causal and one for admissibility. 88,556 parameters, no pretrained weights. <a class="text" href="https://github.com/ivybe1337/DCIE-ARC-AGI-3">Source</a></p><span class="tag">Open source</span></li>
-<li><h3>Alien Worlds</h3><p>An interactive benchmark for discovering hidden rules by taking actions and observing what happens. <a class="text" href="./alien-worlds/">Open it</a></p><span class="tag">Benchmark</span></li></ul></section>
-<section aria-labelledby="founder"><div class="label">Founder</div><h2 id="founder">Joshua Matthew Carter</h2><p>Pzyke is founded and run by Joshua Matthew Carter, an AI and systems architect and electrical and electronics engineer.</p></section>
-<section aria-labelledby="contact"><div class="label">Contact</div><h2 id="contact">Get in touch</h2><p>I'm looking for compute partners and research collaborators.</p><a href="mailto:theory@pzyke.com">theory@pzyke.com</a></section>
-<footer>© 2026 Pzyke · Reality theorized δ theory realized.</footer></main></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pzyke · Reality Theorized ψ Theory Realized</title>
+<meta name="claude:search" content="The home page for Pzyke, an independent research company. Black and silver design with a live black hole in the background that the Psi emblem spirals into and returns from. Covers the mission, the research stack, the Alien Worlds benchmark, Likely and Allowed, public work, the founder and contact.">
+<meta name="description" content="Pzyke builds the theory, learning data, models, runtime, memory and evaluations for intelligence that learns rules by acting and adapts when the rules change.">
+<meta property="og:title" content="Pzyke">
+<meta property="og:description" content="Reality Theorized ψ Theory Realized">
+<meta property="og:image" content="https://www.pzyke.com/assets/og.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="dust" aria-hidden="true"></div>
+<div class="stage" aria-hidden="true"><canvas class="bh"></canvas></div>
+
+<header class="top">
+  <a class="mark" href="./" aria-label="Pzyke home"><span class="lg" data-psi="emblem-64.png"><img src="assets/emblem-64.png" alt="" width="50" height="32"></span><span>Pzyke</span></a>
+  <nav aria-label="Main">
+    <a href="#stack">Stack</a>
+    <a href="alien-worlds/">Alien Worlds</a>
+    <a href="#minds-eye">Mind’s Eye</a>
+    <a href="#work">Work</a>
+    <a class="pill" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" data-phase="hero">
+  <div class="hero-copy">
+    <p class="kicker">Research · Systems · Theory</p>
+    <h1 aria-label="Reality Theorized ψ Theory Realized"><span class="chrome">Reality Theorized</span><span class="lg psi" data-psi="emblem.png"><img src="assets/emblem.png" alt="" width="678" height="434"></span><em>Theory Realized</em></h1>
+    <p class="lede">Pzyke studies how intelligent systems learn rules, act on evidence, and adapt when the rules change, and builds every layer that work needs.</p>
+    <div class="cta">
+      <a class="btn" href="alien-worlds/#lab">Play Alien Worlds <span aria-hidden="true">↗</span></a>
+      <a class="btn ghost" href="#work">Read the work</a>
+    </div>
+  </div>
+  <a class="scroll" href="#question" aria-label="Scroll to the research question"><span></span></a>
+</section>
+
+<section class="question" data-phase="question" id="question">
+  <p class="label">Mission</p>
+  <blockquote>What does the theory of <em>possibility</em> mean without the reality of <em>impossibility</em>?</blockquote>
+  <p class="answer">To realize the theory of possibility, we must first theorize the reality of impossibility.</p>
+  <p class="seal"><span>Reality Theorized</span><span class="lg sm" role="img" aria-label="ψ" data-psi="emblem-64.png"><img src="assets/emblem-64.png" alt="" width="50" height="32"></span><span>Theory Realized</span></p>
+</section>
+
+<section class="stack" data-phase="stack" id="stack" aria-labelledby="stack-title">
+  <div class="stack-head">
+    <p class="label">The stack</p>
+    <h2 id="stack-title">Every layer of AI,<br><em>rebuilt from first principles.</em></h2>
+    <p class="manifesto">Not a transformer trained a new way. Pzyke is reimagining every component, method and tool that makes an intelligent system: the math it runs on and the code it is written in, the runtime beneath it, how it reads, reasons, imagines and remembers, how it is fed, trained and held stable, how it acts, how it keeps learning, and how it is tested when it is all said and done.</p>
+    <p>Unleashed, but constrained. Free to explore, bounded by what is allowed, and built to keep learning and growing on its own.</p>
+    <p class="one">One founder. Every layer.</p>
+  </div>
+  <ol class="layers">
+    <li style="--i:0">
+      <span class="n">01</span>
+      <div><h3>Foundations</h3><p class="what">The math it runs on. Possibility, probability and admissibility, rebuilt from first principles.</p><p class="sys">RAD · Possibility Mechanics</p><span class="st pub">First installment · Public</span></div>
+    </li>
+    <li style="--i:1">
+      <span class="n">02</span>
+      <div><h3>Language</h3><p class="what">The code it is all written in.</p><p class="sys">Pzy</p><span class="st">Private · Releasing soon</span></div>
+    </li>
+    <li style="--i:2">
+      <span class="n">03</span>
+      <div><h3>Runtime</h3><p class="what">The runtime everything runs on, built without compromise.</p><p class="sys">omNi</p><span class="st">Private · Releasing soon</span></div>
+    </li>
+    <li style="--i:3">
+      <span class="n">04</span>
+      <div><h3>Tokenization</h3><p class="what">How it reads and understands words. New tokenizer architectures, not inherited vocabularies.</p><span class="st">Private · Releasing soon</span></div>
+    </li>
+    <li style="--i:4">
+      <span class="n">05</span>
+      <div><h3>Architecture</h3><p class="what">Every layer of the model designed from scratch: encoder, decoder, state dynamics and the components between them. New parts, not borrowed ones.</p><p class="sys">Janus · Astraea · Dyan · FATE</p><span class="st pub">FATE · Public</span><span class="st">Private · Releasing soon</span></div>
+    </li>
+    <li style="--i:5">
+      <span class="n">06</span>
+      <div><h3>Reasoning</h3><p class="what">How it thinks. Reasoning architectures of its own, not prompts wrapped around someone else’s.</p><span class="st">Private · Releasing soon</span></div>
+    </li>
+    <li style="--i:6">
+      <span class="n">07</span>
+      <div><h3>Imagination</h3><p class="what">Constrained hallucination. Without hallucination there is no novelty and no imagination, so it is kept, and bounded by what is allowed.</p><span class="st">Private · Releasing soon</span></div>
+    </li>
+    <li style="--i:7">
+      <span class="n">08</span>
+      <div><h3>Data</h3><p class="what">How it is fed. What it learns from, and why.</p><p class="sys">Mind’s Eye · Forager · Pryzm</p><span class="st">Private · Releasing soon</span></div>
+    </li>
+    <li style="--i:8">
+      <span class="n">09</span>
+      <div><h3>Training</h3><p class="what">How it trains and learns, including alternative methods such as a specialized quantization-aware training design.</p><span class="st">Private · Releasing soon</span></div>
+    </li>
+    <li style="--i:9">
+      <span class="n">10</span>
+      <div><h3>Stability</h3><p class="what">Held together without being stripped of capability, depth or breadth.</p><span class="st">Private · Releasing soon</span></div>
+    </li>
+    <li style="--i:10">
+      <span class="n">11</span>
+      <div><h3>Inference and iteration</h3><p class="what">How it runs once trained, and how each version improves on the last.</p><span class="st">Private · Releasing soon</span></div>
+    </li>
+    <li style="--i:11">
+      <span class="n">12</span>
+      <div><h3>Memory</h3><p class="what">What it remembers, and the format its memories are stored in.</p><p class="sys">EGGS · Yggdrasil</p><span class="st">Private · Releasing soon</span></div>
+    </li>
+    <li style="--i:12">
+      <span class="n">13</span>
+      <div><h3>Continual learning</h3><p class="what">How it keeps learning, dreams and grows on its own.</p><p class="sys">TTT · REM</p><span class="st">Private · Releasing soon</span></div>
+    </li>
+    <li style="--i:13">
+      <span class="n">14</span>
+      <div><h3>Agent harness</h3><p class="what">How it reasons and acts in the world.</p><p class="sys">Ziggy</p><span class="st">Private · Releasing soon</span></div>
+    </li>
+    <li style="--i:14">
+      <span class="n">15</span>
+      <div><h3>Maintenance</h3><p class="what">How it stays whole over time.</p><span class="st">Private · Releasing soon</span></div>
+    </li>
+    <li style="--i:15">
+      <span class="n">16</span>
+      <div><h3>Evaluation</h3><p class="what">How it is tested when it is all said and done.</p><p class="sys">Alien Worlds</p><span class="st pub">Public</span></div>
+    </li>
+  </ol>
+  <p class="aside">ExoSuit and zSpace are separate systems projects, not yet released.</p>
+</section>
+
+<section class="features" data-phase="features" aria-label="Featured projects">
+  <a class="feature aw" href="alien-worlds/">
+    <span class="tag">Interactive benchmark</span>
+    <h3>Alien Worlds</h3>
+    <p>Two controls, unfamiliar symbols and a target. Find out what your actions do, then find out which rule changed.</p>
+    <span class="go">Play the preview <i aria-hidden="true">→</i></span>
+    <div class="remnant" aria-hidden="true"><img class="rn-neb" src="assets/remnant-neb.webp" alt="" width="900" height="900" loading="lazy"><span class="rn-star"><i></i><i></i></span><img class="rn-world" src="assets/remnant-world.webp" alt="" width="900" height="900" loading="lazy"><span class="rn-core"></span></div>
+  </a>
+  <div class="feature me" id="minds-eye">
+    <span class="tag">Dataset</span>
+    <h3>Mind’s Eye</h3>
+    <span class="st">Private · Releasing soon</span>
+    <svg class="glyph eye" viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <clipPath id="me-a"><path d="M36 118 Q100 60 164 118 Q100 166 36 118Z"/></clipPath>
+        <radialGradient id="me-s" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#f1ece8"/><stop offset=".6" stop-color="#d6ccc8"/><stop offset=".9" stop-color="#8f6d69"/><stop offset="1" stop-color="#3a1514"/></radialGradient>
+        <radialGradient id="me-r" cx=".5" cy=".5" r=".55"><stop offset=".25" stop-color="#9b1418" stop-opacity="0"/><stop offset=".75" stop-color="#9b1418" stop-opacity=".55"/><stop offset="1" stop-color="#5c0709" stop-opacity=".95"/></radialGradient>
+        <radialGradient id="me-i" r=".5"><stop offset="0" stop-color="#d4dcea"/><stop offset=".55" stop-color="#7a879c"/><stop offset=".9" stop-color="#262c38"/><stop offset="1" stop-color="#0b0d12"/></radialGradient>
+        <radialGradient id="me-f" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#dfe9ff" stop-opacity=".4"/><stop offset="1" stop-color="#dfe9ff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle class="flood" cx="100" cy="116" r="84" fill="url(#me-f)"/>
+      <g class="rays" stroke="currentColor"><line x1="164.0" y1="116.0" x2="198.0" y2="116.0"/><line x1="161.8" y1="132.6" x2="194.7" y2="141.4"/><line x1="155.4" y1="148.0" x2="184.9" y2="165.0"/><line x1="145.3" y1="161.3" x2="169.3" y2="185.3"/><line x1="132.0" y1="171.4" x2="149.0" y2="200.9"/><line x1="116.6" y1="177.8" x2="125.4" y2="210.7"/><line x1="100.0" y1="180.0" x2="100.0" y2="214.0"/><line x1="83.4" y1="177.8" x2="74.6" y2="210.7"/><line x1="68.0" y1="171.4" x2="51.0" y2="200.9"/><line x1="54.7" y1="161.3" x2="30.7" y2="185.3"/><line x1="44.6" y1="148.0" x2="15.1" y2="165.0"/><line x1="38.2" y1="132.6" x2="5.3" y2="141.4"/><line x1="36.0" y1="116.0" x2="2.0" y2="116.0"/><line x1="38.2" y1="99.4" x2="5.3" y2="90.6"/><line x1="44.6" y1="84.0" x2="15.1" y2="67.0"/><line x1="54.7" y1="70.7" x2="30.7" y2="46.7"/><line x1="68.0" y1="60.6" x2="51.0" y2="31.1"/><line x1="83.4" y1="54.2" x2="74.6" y2="21.3"/><line x1="100.0" y1="52.0" x2="100.0" y2="18.0"/><line x1="116.6" y1="54.2" x2="125.4" y2="21.3"/><line x1="132.0" y1="60.6" x2="149.0" y2="31.1"/><line x1="145.3" y1="70.7" x2="169.3" y2="46.7"/><line x1="155.4" y1="84.0" x2="184.9" y2="67.0"/><line x1="161.8" y1="99.4" x2="194.7" y2="90.6"/></g>
+      <path class="tri" d="M100 10 L192 170 L8 170Z" fill="none" stroke="currentColor"/>
+      <g clip-path="url(#me-a)">
+        <rect x="30" y="60" width="140" height="110" fill="url(#me-s)"/>
+        <rect class="wash" x="30" y="60" width="140" height="110" fill="url(#me-r)"/>
+        <g class="veins" fill="none" stroke="#a3171b" stroke-linecap="round"><path d="M38 118 Q54 112 66 115 L75 110" stroke-width="0.9"/><path d="M40 120 Q56 127 68 122 L78 127" stroke-width="0.9"/><path d="M162 117 Q146 110 134 114 L125 109" stroke-width="0.9"/><path d="M160 121 Q144 128 132 123 L123 128" stroke-width="0.9"/><path d="M62 101 Q72 106 82 103" stroke-width="0.9"/><path d="M138 101 Q128 106 118 103" stroke-width="0.9"/><path d="M66 135 Q76 131 85 134" stroke-width="0.9"/><path d="M134 135 Q124 131 115 134" stroke-width="0.9"/><path d="M58 114 L55 107" stroke-width="0.55"/><path d="M142 113 L146 106" stroke-width="0.55"/><path d="M60 123 L56 130" stroke-width="0.55"/><path d="M140 124 L144 131" stroke-width="0.55"/><path d="M48 117 Q52 110 50 104" stroke-width="0.55"/><path d="M152 117 Q149 110 151 103" stroke-width="0.55"/></g>
+        <g class="iris"><circle cx="100" cy="116" r="18" fill="url(#me-i)"/><g stroke="#e8eef8" stroke-opacity=".28" stroke-width=".5"><line x1="109.5" y1="116.0" x2="117.0" y2="116.0"/><line x1="109.3" y1="118.0" x2="116.6" y2="119.5"/><line x1="108.7" y1="119.9" x2="115.5" y2="122.9"/><line x1="107.7" y1="121.6" x2="113.8" y2="126.0"/><line x1="106.4" y1="123.1" x2="111.4" y2="128.6"/><line x1="104.8" y1="124.2" x2="108.5" y2="130.7"/><line x1="102.9" y1="125.0" x2="105.3" y2="132.2"/><line x1="101.0" y1="125.4" x2="101.8" y2="132.9"/><line x1="99.0" y1="125.4" x2="98.2" y2="132.9"/><line x1="97.1" y1="125.0" x2="94.7" y2="132.2"/><line x1="95.2" y1="124.2" x2="91.5" y2="130.7"/><line x1="93.6" y1="123.1" x2="88.6" y2="128.6"/><line x1="92.3" y1="121.6" x2="86.2" y2="126.0"/><line x1="91.3" y1="119.9" x2="84.5" y2="122.9"/><line x1="90.7" y1="118.0" x2="83.4" y2="119.5"/><line x1="90.5" y1="116.0" x2="83.0" y2="116.0"/><line x1="90.7" y1="114.0" x2="83.4" y2="112.5"/><line x1="91.3" y1="112.1" x2="84.5" y2="109.1"/><line x1="92.3" y1="110.4" x2="86.2" y2="106.0"/><line x1="93.6" y1="108.9" x2="88.6" y2="103.4"/><line x1="95.2" y1="107.8" x2="91.5" y2="101.3"/><line x1="97.1" y1="107.0" x2="94.7" y2="99.8"/><line x1="99.0" y1="106.6" x2="98.2" y2="99.1"/><line x1="101.0" y1="106.6" x2="101.8" y2="99.1"/><line x1="102.9" y1="107.0" x2="105.3" y2="99.8"/><line x1="104.8" y1="107.8" x2="108.5" y2="101.3"/><line x1="106.4" y1="108.9" x2="111.4" y2="103.4"/><line x1="107.7" y1="110.4" x2="113.8" y2="106.0"/><line x1="108.7" y1="112.1" x2="115.5" y2="109.1"/><line x1="109.3" y1="114.0" x2="116.6" y2="112.5"/></g><circle class="pupil" cx="100" cy="116" r="9.5" fill="#040405"/><circle cx="106" cy="109.5" r="2.6" fill="#fff" opacity=".9"/></g>
+        <rect class="lid" x="30" y="60" width="140" height="110" fill="#0a0a0c"/>
+      </g>
+      <path d="M36 118 Q100 60 164 118 Q100 166 36 118Z" fill="none" stroke="currentColor"/>
+    </svg>
+  </div>
+</section>
+
+<section class="la" data-phase="la" aria-labelledby="la-title">
+  <div class="la-art" aria-hidden="true"><span class="a">likely</span><span class="b">allowed</span></div>
+  <div>
+    <p class="label">Possibility Mechanics · First installment</p>
+    <h2 id="la-title">Likely <em>and</em> Allowed</h2>
+    <p>What a model finds likely and what a task allows are different states. This research makes that distinction exact and builds systems that keep the two apart: a learned score may order candidates, and only a declared rule may rule one out.</p>
+  </div>
+</section>
+
+<section class="work" data-phase="work" id="work" aria-labelledby="work-title">
+  <p class="label">Public work</p>
+  <h2 id="work-title">Papers, code <em>and <mark class="hl">results</mark>.</em></h2>
+  <ul>
+    <li>
+      <span class="tag">Research platform</span>
+      <h3>Possibility Mechanics</h3>
+      <p>A research platform on the joint state of prediction and admissibility. Its first installment, Likely and Allowed, has its core theorems machine-checked in Lean 4 (455 theorems, standard axioms only); every finite claim reproduced in exact arithmetic.</p>
+      <a href="https://github.com/ivybe1337/Survival-Mechanics">Platform and proofs <span aria-hidden="true">↗</span></a>
+    </li>
+    <li>
+      <span class="tag">Report</span>
+      <h3>ARC Prize 2026</h3>
+      <p>Entries in the ARC-AGI-2 and ARC-AGI-3 code tracks. The report gives every score and the files behind each number.</p>
+      <a href="https://github.com/ivybe1337/Survival-Mechanics/blob/main/reports/ARC_PRIZE_2026_REPORT.md">Full report <span aria-hidden="true">↗</span></a>
+    </li>
+    <li>
+      <span class="tag">Open source</span>
+      <h3>FATE</h3>
+      <p>A pre-registered admissibility selection layer over the open NVARC pipeline for ARC-AGI-2.</p>
+      <a href="https://github.com/ivybe1337/FATE-ARC-AGI-2">Source <span aria-hidden="true">↗</span></a>
+    </li>
+    <li>
+      <span class="tag">Open source</span>
+      <h3>DCIE</h3>
+      <p>An ARC-AGI-3 agent with two online minds, one causal and one for admissibility. 88,556 parameters, no pretrained weights.</p>
+      <a href="https://github.com/ivybe1337/DCIE-ARC-AGI-3">Source <span aria-hidden="true">↗</span></a>
+    </li>
+    <li>
+      <span class="tag">Benchmark</span>
+      <h3>Alien Worlds</h3>
+      <p>An interactive benchmark for discovering hidden rules by taking actions and observing what happens.</p>
+      <a href="alien-worlds/">Open it <span aria-hidden="true">→</span></a>
+    </li>
+  </ul>
+</section>
+
+<section class="founder" data-phase="founder" aria-labelledby="founder-title">
+  <span class="lg logo" data-psi="logo.png"><img src="assets/logo.png" alt="Pzyke logo" width="678" height="502" loading="lazy"></span>
+  <div>
+    <p class="label">Founder</p>
+    <h2 id="founder-title">Joshua Matthew Carter</h2>
+    <p>Pzyke is founded and run by Joshua Matthew Carter, an AI and systems architect and electrical and electronics engineer.</p>
+  </div>
+</section>
+
+<section class="contact" data-phase="contact" id="contact" aria-labelledby="contact-title">
+  <div class="landing">
+    <span class="lg land" data-psi="emblem.png"><img src="assets/emblem.png" alt="" width="678" height="434" loading="lazy"></span>
+    <p class="wordmark">Pzyke</p>
+    <p class="motto-full">Reality Theorized <span class="lg sm" role="img" aria-label="ψ" data-psi="emblem-64.png"><img src="assets/emblem-64.png" alt="" width="50" height="32"></span> Theory Realized</p>
+  </div>
+  <p class="label">Contact</p>
+  <h2 id="contact-title">Build it <em>with us.</em></h2>
+  <p>Looking for compute partners and research collaborators.</p>
+  <a class="btn big" href="mailto:theory@pzyke.com">theory@pzyke.com</a>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span class="wm">P Z Y K E</span>
+  <span class="motto">Reality Theorized <span class="lg sm" role="img" aria-label="ψ" data-psi="emblem-64.png"><img src="assets/emblem-64.png" alt="" width="50" height="32"></span> Theory Realized</span>
+  <span>© 2026 Pzyke · Joshua M. Carter</span>
+</footer>
+
+<script>
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.question,.stack-head,.layers li,.feature,.la,.work li,.founder,.contact').forEach(el=>{el.classList.add('rise');io.observe(el)});
+
+})();
+(()=>{const b=document.body;b.dataset.phase='hero';document.querySelectorAll('[data-phase]').forEach(el=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)b.dataset.phase=el.dataset.phase}),{rootMargin:'-45% 0px -45% 0px'}).observe(el))})();
+(()=>{const e=document.querySelector('.eye');if(!e)return;const ir=e.querySelector('.iris');if(matchMedia('(prefers-reduced-motion:reduce)').matches){e.classList.add('wonder');return}let on=false,tm=0,t0=performance.now();const r=(a,b)=>a+Math.random()*(b-a),look=(x,y)=>ir.style.translate=x.toFixed(1)+'px '+y.toFixed(1)+'px',blink=()=>{e.classList.add('blink');setTimeout(()=>e.classList.remove('blink'),130)},W=e.classList;function loop(){if(!on){tm=0;return}const t=performance.now()-t0;if(t<7000){W.remove('wonder');look(r(-15,15),r(-7,6));if(Math.random()<.07)blink();tm=setTimeout(loop,r(120,520))}else if(t<13500){if(!W.contains('wonder')){W.add('wonder');look(0,-3)}else look(r(-4,4),r(-5,0));if(Math.random()<.15)blink();tm=setTimeout(loop,1800)}else{t0=performance.now();blink();tm=setTimeout(loop,220)}}new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on&&!tm)loop()}).observe(e)})();
+</script>
+<script src="assets/psi.js" defer></script>
+<script src="assets/bh.js" defer></script>
+</body>
+</html>
