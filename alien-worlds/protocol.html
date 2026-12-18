@@ -1,40 +1,20 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The Alien Worlds participant protocol, scoring and research scope.">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/doc.js" defer></script>
-<title>Protocol · Alien Worlds · Pzyke</title>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap site-nav">
-<a class="brand" href="../">Pzyke</a>
-<nav aria-label="Main"><a href="./">Alien Worlds</a><a href="brief.html">Brief</a><a href="protocol.html" aria-current="page">Protocol</a></nav>
-</div></header>
-<main class="wrap doc" id="main" tabindex="-1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocol · Pzyke</title>
+<link rel="icon" href="../emblem.png">
+<link rel="stylesheet" href="../alien-worlds/assets/style.css"><link rel="stylesheet" href="../home.css"><script defer src="../alien-worlds/assets/doc.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="wrap site-nav"><a class="brand" href="../"><img src="../emblem.png" alt="">Pzyke</a>
+<nav aria-label="Main"><a href="../research/">Research</a><a href="../nexus-intelligence/">The Nexus of Intelligence</a><a href="../alien-worlds/">Alien Worlds</a><a href="../minds-eye/">Mind’s Eye</a></nav><a class="contact" href="#contact">Contact ↗</a></header>
+<main id="main" class="wrap" tabindex="-1"><article class="doc">
 <p class="eyebrow">Methods</p>
 <h1>Evaluation protocol</h1>
 <p class="lede">The referee holds the rules. The participant receives evidence and chooses what to do with it.</p>
-<h2>One move, one observation</h2>
-<p>In the private interactive prototype, every accepted action spends one unit of the round’s budget and returns the resulting observation. Observing again is free and reveals the current state only. A round starts from supplied conditions. Experiments carry forward into the next move, with no reset within a round. An interrupted run is marked incomplete.</p>
-<h2>Scoring in the prototype</h2>
-<dl>
-<dt>Target completion</dt><dd>A round passes if its observation exactly matches the target when the participant submits the round. The participant may end a failed round.</dd>
-<dt>Efficiency</dt><dd>For a pass, divide shortest route length by actions spent, counting experiments. Failed rounds score zero.</dd>
-<dt>Prediction</dt><dd>An optional next observation prediction accompanies a move. Separate hypothetical rollout probes ask for the final observation without moving the world. The referee checks exact agreement and tracks confidence error.</dd>
-<dt>Rule reports</dt><dd>The participant can describe its evidence and uncertainties. Assessing those explanations requires a separate review.</dd>
-</dl>
-<h2>Why one pass is insufficient evidence</h2>
-<p>A memorized route can pass a known puzzle. A paired case can keep the appearance and change an operation so that the same route fails. Complement that with a case that changes the appearance and preserves the structure. Predicting the consequences before feedback and reaching the target under the same budget give independent tests of the inferred rule.</p>
-<h2>Research scope</h2>
-<p>The interactive prototype has exploration rounds, added mechanisms, a rule change, and rollout probes. The site preview uses shorter original rounds and includes reset and feedback. Browser code contains all preview mechanics. Preview activity is excluded from the private scoring protocol.</p>
-<p>Full evaluation across independent families, non-privileged baselines under matched budgets, and explicit long-context retention remain open. Such an evaluation would fix conditions and scoring in advance and keep the referee rules and held-out worlds private throughout the run.</p>
+<h2>Discover the controls</h2><p>Three signals control a probe on a seven-by-seven map. A signal can move the probe more than one cell. A ridge stops movement. Passing over a crystal collects it. A vortex changes the response to subsequent signals. Gather both crystals and finish on the beacon.</p>
+<h2>Measure revision</h2><p>The second mission repeats the terrain with a different mapping. The final mission changes the terrain while preserving the second mapping. Compare predictions before and after the change. A scan shows a simulated outcome and costs one action without moving the probe.</p>
+<h2>Interpret the record</h2><p>Efficiency divides the shortest winning route by actions spent in the successful attempt. Failures earn zero efficiency. Forecast accuracy counts only predictions made before a flight command. Check prediction coverage and retries alongside accuracy. Browser practice has visible mechanics and is excluded from private assessment.</p>
 <h2 id="cite">Cite Alien Worlds</h2>
-<pre id="citation">Carter, Joshua M. (2026). Alien Worlds. Pzyke research benchmark.</pre>
+<pre id="citation">Carter, Joshua M. (2026). Alien Worlds. In The Nexus of Intelligence, Pzyke.</pre>
 <button type="button" id="copy" class="button no-print">Copy citation</button> <span id="copy-status" role="status"></span>
-</main>
-<footer class="wrap footer"><a href="./#lab">Play the preview</a><span>Joshua M. Carter</span><a href="brief.html">Research brief</a></footer>
-</body>
-</html>
+</article></main>
+<footer class="wrap footer" id="contact"><span>Pzyke &nbsp; / &nbsp; Joshua Matthew Carter</span><a href="mailto:theory@pzyke.com">theory@pzyke.com ↗</a><a href="#main">Back to top ↑</a></footer></body></html>

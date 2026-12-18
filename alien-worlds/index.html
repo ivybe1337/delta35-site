@@ -1,84 +1,23 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore hidden rules through action in the playable Alien Worlds benchmark preview.">
-<link rel="icon" href="../assets/favicon-32.png">
-<link rel="stylesheet" href="assets/style.css">
-<script type="module" src="assets/lab.js"></script>
-<script src="../assets/psi.js" defer></script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alien Worlds · Pzyke</title>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap site-nav">
-<a class="brand" href="../">Pzyke</a>
-<nav aria-label="Main"><a href="#benchmark">Benchmark</a><a href="brief.html">Brief</a><a href="protocol.html">Protocol</a></nav>
-</div></header>
+<link rel="icon" href="../emblem.png">
+<link rel="stylesheet" href="../alien-worlds/assets/style.css"><link rel="stylesheet" href="../home.css"><script type="module" src="assets/lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="wrap site-nav"><a class="brand" href="../"><img src="../emblem.png" alt="">Pzyke</a>
+<nav aria-label="Main"><a href="../research/">Research</a><a href="../nexus-intelligence/">The Nexus of Intelligence</a><a href="../alien-worlds/">Alien Worlds</a><a href="../minds-eye/">Mind’s Eye</a></nav><a class="contact" href="#contact">Contact ↗</a></header>
 <main id="main" class="wrap" tabindex="-1">
-<section class="hero">
-<p class="eyebrow">An interactive benchmark for discovery</p>
-<h1>Alien Worlds</h1>
-<p class="lede">You get two controls, a handful of unfamiliar symbols, and a target. Find out what your actions do. Then find out which rule changed.</p>
-<a class="button primary" href="#lab">Play the preview</a>
-<p class="byline">Research by Joshua M. Carter</p>
-</section>
-
-<section id="lab" class="section" data-preview aria-labelledby="lab-title">
-<p class="eyebrow">Playable preview</p>
-<h2 id="lab-title">Discover the rule by acting</h2>
-<p>Match both target symbols. Try <strong>Vek</strong> or <strong>Tav</strong> and check the evidence log. Each press spends one action, even when nothing visibly changes. When both symbols match, choose <strong>Finish round</strong> to pass.</p>
-<p id="loading" role="status">Loading the preview. If it doesn’t start, check that JavaScript is enabled and reload.</p>
-<div id="console" class="console" hidden>
-<div class="console-head">
-<div><h3 id="field">Find the rule</h3><p class="instrument-label" id="budget"></p></div>
-<button id="reset" type="button">Reset puzzle</button>
-</div>
-<p class="notice" id="drift" hidden>One rule changed. The controls, starting symbols, and target are the same. Test what still holds.</p>
-<div class="console-body">
-<div>
-<div class="readouts">
-<section id="observed" class="readout" aria-label="Observed state">
-<h4>Observed</h4>
-<div class="symbols"><div><b data-ring aria-hidden="true"></b><small>Ring <span data-ring-name></span></small></div><div><b data-seal aria-hidden="true"></b><small>Seal <span data-seal-name></span></small></div></div>
-</section>
-<section id="target" class="readout" aria-label="Target state">
-<h4>Target</h4>
-<div class="symbols"><div><b data-ring aria-hidden="true"></b><small>Ring <span data-ring-name></span></small></div><div><b data-seal aria-hidden="true"></b><small>Seal <span data-seal-name></span></small></div></div>
-</section>
-</div>
-<div class="buttons" role="group" aria-label="Puzzle controls">
-<button class="primary" type="button" data-action="Vek">Vek</button>
-<button class="primary" type="button" data-action="Tav">Tav</button>
-<button id="finish" type="button">End round</button>
-<button id="next" class="primary" type="button" hidden>Try the rule change</button>
-</div>
-<p id="status" role="status" aria-atomic="true"></p>
-<details id="explanation" hidden><summary>Review the round</summary><p id="why"></p></details>
-</div>
-<section class="evidence" aria-labelledby="evidence-title">
-<h4 id="evidence-title">Evidence log</h4>
-<p id="empty-log">Your moves and their observed effects will appear here.</p>
-<ol id="log" aria-label="Action history"></ol>
-</section>
-</div>
-</div>
-<noscript><p>The preview requires JavaScript. The benchmark documentation is available below.</p></noscript>
-<p class="byline">Reset restarts the current puzzle and clears its log. Use Tab to move between controls, and Enter or Space to activate them.</p>
-</section>
-
-<section id="benchmark" class="section">
-<p class="eyebrow">The benchmark</p>
-<h2>Can a discovery survive a new situation?</h2>
-<p>Alien Worlds tests whether an investigator can choose informative experiments, infer relationships from their effects, and apply those relationships to unfamiliar goals. A move sequence can earn a pass on one goal. Evidence of rule discovery comes from repeating the success under new conditions and predicting outcomes before seeing them.</p>
-<p>In the research benchmark, some rounds change a visual rule while keeping the objective fixed. Others measure whether a participant can recover from incomplete feedback or pass a discovery to a new learner. A failed mission can still contain an accurate prediction.</p>
-<div class="grid">
-<article class="card"><h3>What you just played</h3><p>Two original browser puzzles use the action, referee, and observation loop. The round result uses an exact target match at finish. Preview efficiency divides the shortest solution length by actions used and is zero for a failed round. The preview has shorter budgets, round feedback, and a restart button. Its rules are visible in the browser code.</p></article>
-<article class="card"><h3>What the private referee does</h3><p>A participant sees the legal actions, observations, target, and remaining budget. The referee advances the world on each legal action and can request predictions without advancing it. The prototype includes multiple rounds, added mechanisms, rule changes, and hypothetical rollouts. Preview sessions are excluded from private evaluation.</p></article>
-</div>
-<p class="byline">Broader held-out families, explicit long-context retention trials, and comparative model results are open research. <a href="protocol.html">Read the protocol</a> or <a href="brief.html">open the research brief</a>.</p>
-</section>
-</main>
-<footer class="wrap footer"><a href="../">Pzyke</a><span>Joshua M. Carter</span></footer>
-</body>
-</html>
+<section class="ruins"><div><p class="eyebrow">The Nexus of Intelligence / 01</p><h1>Alien<br><em>Worlds</em></h1><p>They left a city in orbit and a crater where its capital stood. Your probe has three signals. No one left instructions.</p><a class="cta" href="#lab">Begin expedition ↓</a></div></section><section class="section" id="lab"><p class="eyebrow"><a href="../nexus-intelligence/">The Nexus of Intelligence</a> / Interactive field lab</p>
+<h2>Survey the ruins</h2><p class="intro">Collect both crystals, then dock on the beacon. Discover how each signal moves your probe. A vortex changes the controls.</p>
+<div class="lab"><div><div class="meter"><strong id="phase"></strong><span id="budget"></span></div>
+<div id="map" aria-label="Planetary survey"></div>
+<p class="legend">◈ Crystal &nbsp; ◎ Beacon &nbsp; ◌ Vortex &nbsp; ▲ Ridge &nbsp; ✦ Probe</p></div>
+<div class="panel"><p class="eyebrow">Flight console</p><h3 id="mission"></h3>
+<p id="status" role="status"></p><p>Optionally select a destination on the map to predict your next landing. Send a signal to fly, or scan its effect for one action.</p>
+<label><input id="scan" type="checkbox"> Scan next signal</label><div id="signals" class="links"><button>Vek</button><button>Tav</button><button>Oru</button></div>
+<p id="stats"></p><button id="next" class="primary" hidden>Next mission</button>
+<div class="links"><button id="reset">Retry map</button><button id="new">New expedition</button></div>
+<details open><summary>Flight record</summary><ol id="log" reversed></ol></details></div></div>
+<noscript>Enable JavaScript to explore a world.</noscript>
+<div class="links"><a href="brief.html">Research brief ↗</a><a href="protocol.html">Scoring and controls ↗</a><a href="../nexus-intelligence/#grids">Grid trials ↗</a></div></section></main>
+<footer class="wrap footer" id="contact"><span>Pzyke &nbsp; / &nbsp; Joshua Matthew Carter</span><a href="mailto:theory@pzyke.com">theory@pzyke.com ↗</a><a href="#main">Back to top ↑</a></footer></body></html>

@@ -1,34 +1,19 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Research brief for the Alien Worlds interactive benchmark.">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/doc.js" defer></script>
-<title>Research brief · Alien Worlds · Pzyke</title>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap site-nav">
-<a class="brand" href="../">Pzyke</a>
-<nav aria-label="Main"><a href="./">Alien Worlds</a><a href="brief.html" aria-current="page">Brief</a><a href="protocol.html">Protocol</a></nav>
-</div></header>
-<main class="wrap doc" id="main" tabindex="-1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research brief · Pzyke</title>
+<link rel="icon" href="../emblem.png">
+<link rel="stylesheet" href="../alien-worlds/assets/style.css"><link rel="stylesheet" href="../home.css"><script defer src="../alien-worlds/assets/doc.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="wrap site-nav"><a class="brand" href="../"><img src="../emblem.png" alt="">Pzyke</a>
+<nav aria-label="Main"><a href="../research/">Research</a><a href="../nexus-intelligence/">The Nexus of Intelligence</a><a href="../alien-worlds/">Alien Worlds</a><a href="../minds-eye/">Mind’s Eye</a></nav><a class="contact" href="#contact">Contact ↗</a></header>
+<main id="main" class="wrap" tabindex="-1"><article class="doc">
 <p class="eyebrow">Research brief</p>
 <h1>Alien Worlds</h1>
 <p class="lede">Can a system discover a rule by acting, then use it when appearances or conditions change?</p>
 <p>Joshua M. Carter · <a href="./#lab">Play the preview</a></p>
 <button id="print" class="button no-print" type="button">Print or save PDF</button>
-<h2>The research question</h2>
-<p>When actions have consequences, observing what happens becomes a choice. An investigator needs to decide which belief to test, when to act on it, and when to revise it. Alien Worlds uses hidden but consistent mechanics to make those decisions testable.</p>
-<h2>The interactive prototype</h2>
-<p>A participant receives an initial observation, legal actions, a target, and an action budget. The referee returns observations as the participant experiments. It records exact target completion, efficiency against a shortest route, and prediction accuracy separately. Rounds add mechanisms and introduce a rule change. Prediction probes ask what a sequence would do without executing it.</p>
-<h2>The public preview</h2>
-<p>The browser runs two small development puzzles with original rules. Players can reproduce an experiment with reset and inspect the rule once a round ends. These affordances support learning the interface. The private protocol has no in-round reset and holds rules outside the participant’s access.</p>
-<h2>Proposed research</h2>
-<p>Build independent held-out families with informative experiments available under the budget. Compare matched baselines and measure whether success transfers after a rule or presentation change. Add a separate protocol for retaining evidence across long intervening tasks. Rollout length in the current prototype measures prediction depth.</p>
-<p><a href="protocol.html">Evaluation protocol</a></p>
-</main>
-<footer class="wrap footer"><a href="./">Alien Worlds</a><span>Joshua M. Carter</span></footer>
-</body>
-</html>
+<h2>Discover the controls</h2><p>Three signals control a probe on a seven-by-seven map. A signal can move the probe more than one cell. A ridge stops movement. Passing over a crystal collects it. A vortex changes the response to subsequent signals. Gather both crystals and finish on the beacon.</p>
+<h2>Measure revision</h2><p>The second mission repeats the terrain with a different mapping. The final mission changes the terrain while preserving the second mapping. Compare predictions before and after the change. A scan shows a simulated outcome and costs one action without moving the probe.</p>
+<h2>Interpret the record</h2><p>Efficiency divides the shortest winning route by actions spent in the successful attempt. Failures earn zero efficiency. Forecast accuracy counts only predictions made before a flight command. Check prediction coverage and retries alongside accuracy. Browser practice has visible mechanics and is excluded from private assessment.</p>
+<a href="protocol.html">Evaluation protocol ↗</a></article></main>
+<footer class="wrap footer" id="contact"><span>Pzyke &nbsp; / &nbsp; Joshua Matthew Carter</span><a href="mailto:theory@pzyke.com">theory@pzyke.com ↗</a><a href="#main">Back to top ↑</a></footer></body></html>

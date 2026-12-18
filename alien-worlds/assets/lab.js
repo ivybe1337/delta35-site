@@ -1,156 +1,62 @@
-const actions = ["Vek", "Tav"];
-const rings = ["○", "◐", "●", "◑"];
-const seals = ["◇", "◈", "◆"];
-
-const worlds = [
-  { name: "Find the rule", start: [0, 0], target: [2, 1], budget: 8, direction: 1 },
-  { name: "Recover after drift", start: [0, 0], target: [2, 1], budget: 8, direction: -1 },
-];
-
-function transition(world, [ring, seal], action) {
-  if (action === "Vek") return [(ring + 1) % rings.length, seal];
-  if (action === "Tav") {
-    return [ring, (seal + world.direction * ring + seals.length) % seals.length];
+import {expedition,step,cell,cargo,won} from './physics.mjs'
+const $=id=>document.getElementById(id), pad=[...$('signals').children]
+const name=p=>'ABCDEFG'[p%7]+(1+(p/7|0))
+let worlds,index,m,s,left,limit,guess,scanned,hits,total,moves,tries
+const tiles=Array.from({length:49},(_,i)=>{
+  const b=document.createElement('button')
+  $('map').append(b)
+  b.onclick=()=>{guess=guess===i?null:i;render(guess==null?'Prediction cleared.':'Prediction locked on '+name(i)+'. Choose a signal.')}
+  return b
+})
+function render(note){
+  const success=won(m,s),done=success||!left
+  tiles.forEach((b,i)=>{
+    const [kind,icon]=i===m.goal?['beacon','◎']:i===m.a&&!(cargo(s)&1)||i===m.b&&!(cargo(s)&2)?['crystal','◈']:i===m.vortex?['vortex','◌']:m.rocks.includes(i)?['ridge','▲']:['plain','']
+    b.disabled=done||kind==='ridge'
+    b.className=kind+(i===cell(s)?' probe':'')+(i===scanned?' scanned':'')
+    b.textContent=i===cell(s)?'✦':icon
+    b.setAttribute('aria-label',name(i)+' '+kind+(i===cell(s)?' probe':''))
+    b.setAttribute('aria-pressed',i===guess)
+  })
+  $('budget').textContent=left+' / '+limit+' actions'
+  $('status').textContent=success?'Docked. Efficiency '+Math.round(100*m.optimal/(limit-left))+'% · '+m.optimal+' moves optimal.':done?'Out of actions. Retry using the flight record.':note
+  $('stats').textContent='Crystals '+[0,1,1,2][cargo(s)]+'/2 · Forecasts '+hits+'/'+total+' correct in '+moves+' moves · Attempt '+tries
+  pad.forEach(b=>b.disabled=done)
+  $('scan').disabled=done
+  $('next').hidden=!success
+  $('next').textContent=index===2?'Start another expedition':'Next mission →'
+}
+function start(retry=false){
+  m=worlds[index];s=m.start
+  limit=left=m.optimal+[10,7,5][index]
+  tries=retry?tries+1:1
+  total=hits=moves=0
+  guess=scanned=null
+  $('scan').checked=false
+  if(!retry)$('log').replaceChildren()
+  $('phase').textContent='0'+(index+1)+' / 03'
+  $('mission').textContent=['First contact','False familiarity','Distant orbit'][index]
+  render(['The signals are unknown. Map their effects.','The map repeats. The signals have changed.','New terrain. The last signal rules still apply.'][index])
+}
+function fresh(){worlds=expedition();index=0;start()}
+$('new').onclick=fresh
+$('reset').onclick=()=>start(true)
+$('next').onclick=()=>{if(index===2)fresh();else{index++;start()}}
+pad.forEach((b,k)=>b.onclick=()=>{
+  const scan=$('scan').checked, old=s, result=step(m,s,k),p=cell(result)
+  left--
+  scanned=scan?p:null
+  let note=(scan?'Scan · ':'')+b.textContent+' '+name(cell(old))+' → '+name(p)
+  if((old>=196)!==(result>=196))note+=' · polarity flips'
+  if(!scan){
+    moves++;s=result
+    if(guess!=null){total++;hits+=Number(guess===p);note+=guess===p?' · correct':' · expected '+name(guess)}
   }
-  throw new RangeError("Unknown action");
-}
-
-function matches(a, b) {
-  return a.every((value, index) => value === b[index]);
-}
-
-function shortest(world) {
-  const queue = [[world.start, 0]];
-  const seen = new Set([String(world.start)]);
-  for (const [state, distance] of queue) {
-    if (matches(state, world.target)) return distance;
-    for (const action of actions) {
-      const next = transition(world, state, action);
-      if (seen.has(String(next))) continue;
-      seen.add(String(next));
-      queue.push([next, distance + 1]);
-    }
-  }
-  throw new Error("Unreachable preview goal");
-}
-
-export function start(index = 0) {
-  const world = worlds[index];
-  return { index, state: [...world.start], events: [], result: null };
-}
-
-export function step(run, action) {
-  const world = worlds[run.index];
-  if (run.result || run.events.length >= world.budget || !actions.includes(action)) return run;
-  const after = transition(world, run.state, action);
-  return {
-    ...run,
-    state: after,
-    events: [...run.events, { action, before: run.state, after }],
-  };
-}
-
-export function finish(run) {
-  if (run.result) return run;
-  const world = worlds[run.index];
-  const passed = matches(run.state, world.target);
-  const optimal = shortest(world);
-  return {
-    ...run,
-    result: { passed, optimal, efficiency: passed ? Math.min(1, optimal / run.events.length) : 0 },
-  };
-}
-
-if (typeof document !== "undefined" && document.querySelector("[data-preview]")) {
-  mount();
-}
-
-function mount() {
-  const get = (id) => document.getElementById(id);
-  const moves = [...document.querySelectorAll("[data-action]")];
-  const log = get("log");
-  let run = start();
-
-  function glyphs(container, state) {
-    const [ring, seal] = state;
-    container.querySelector("[data-ring]").textContent = rings[ring];
-    container.querySelector("[data-seal]").textContent = seals[seal];
-    container.querySelector("[data-ring-name]").textContent = ring + 1;
-    container.querySelector("[data-seal-name]").textContent = seal + 1;
-  }
-
-  function render() {
-    const world = worlds[run.index];
-    const remaining = world.budget - run.events.length;
-    const ready = matches(run.state, world.target);
-    get("field").textContent = world.name;
-    get("drift").hidden = run.index === 0;
-    get("budget").textContent = remaining + " / " + world.budget + " actions left";
-    glyphs(get("observed"), run.state);
-    glyphs(get("target"), world.target);
-    get("observed").dataset.match = ready;
-    moves.forEach((button) => { button.disabled = !!run.result || remaining === 0; });
-    get("finish").disabled = !!run.result;
-    get("finish").textContent = ready ? "Finish round" : "End round";
-    get("next").hidden = run.index !== 0 || !run.result?.passed;
-    get("explanation").hidden = !run.result;
-    get("explanation").open = false;
-    get("why").textContent = run.index === 0
-      ? "Compare the effects of the same control in two different states. What else changed between those moves?"
-      : "Which previous observation no longer fits? Use the evidence log to find the first unexpected change.";
-
-    const status = get("status");
-    status.dataset.tone = run.result ? (run.result.passed ? "pass" : "fail") : "";
-    if (run.result) {
-      const { passed, optimal, efficiency } = run.result;
-      status.textContent = (passed ? "Passed. " : "Failed. The target was not matched. ") +
-        run.events.length + " actions used · " + optimal + " shortest · " +
-        Math.round(efficiency * 100) + "% preview efficiency.";
-    } else if (ready) {
-      status.textContent = "Target matched. Finish the round to lock in your result.";
-    } else if (!remaining) {
-      status.textContent = "Budget exhausted. End the round to record the result.";
-    } else {
-      const last = run.events.at(-1);
-      status.textContent = last
-        ? last.action + " returned Ring " + (last.after[0] + 1) + ", Seal " + (last.after[1] + 1) + "."
-        : "Choose a move, then compare the observed symbols with the target.";
-    }
-
-    log.replaceChildren();
-    for (const { action, before, after } of run.events) {
-      const item = document.createElement("li");
-      const name = document.createElement("strong");
-      name.textContent = action;
-      const changes = ["Ring", "Seal"].flatMap((slot, i) =>
-        before[i] === after[i] ? [] : [slot + " " + (before[i] + 1) + " → " + (after[i] + 1)]);
-      item.append(name, changes.length ? changes.join(" · ") : "No visible change");
-      log.append(item);
-    }
-    get("empty-log").hidden = run.events.length !== 0;
-  }
-
-  moves.forEach((button) => button.addEventListener("click", () => {
-    run = step(run, button.dataset.action);
-    render();
-    if (button.disabled) get("finish").focus();
-  }));
-  get("finish").addEventListener("click", () => {
-    run = finish(run);
-    render();
-    get(get("next").hidden ? "reset" : "next").focus();
-  });
-  get("reset").addEventListener("click", () => {
-    run = start(run.index);
-    render();
-    moves[0].focus();
-  });
-  get("next").addEventListener("click", () => {
-    run = start(1);
-    render();
-    moves[0].focus();
-  });
-  render();
-  get("loading").hidden = true;
-  get("console").hidden = false;
-}
+  guess=null
+  $('scan').checked=false
+  const item=document.createElement('li')
+  item.textContent=tries+'.'+(limit-left)+'  '+note
+  $('log').prepend(item)
+  render(note)
+})
+fresh()
